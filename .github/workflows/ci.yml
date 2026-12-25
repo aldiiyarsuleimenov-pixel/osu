@@ -151,7 +151,13 @@ jobs:
 
       - name: Compile
         run: dotnet build -c Debug osu.Android.slnf
-
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: osu-lazer-android-apk
+          path: '**/*.apk'
+          if-no-files-found: error
+          
   build-only-ios:
     name: Build only (iOS)
     runs-on: xcode-27
